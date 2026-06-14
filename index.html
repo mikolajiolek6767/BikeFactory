@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BikeFactory Kielce – Premium Serwis Rowerowy</title>
+  <meta name="description" content="BikeFactory Kielce – profesjonalny serwis rowerowy z oceną 4,8★. Naprawa, przegląd, mycie, części. ul. Klonowa 81, tel. 881 675 536.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+  <div id="forest-bg" aria-hidden="true"></div>
+  <div id="cursor"></div>
+  <div id="cursor-trail"></div>
+  <div id="scroll-progress"></div>
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- LOADER -->
+  <div id="loader">
+    <svg class="loader-bike" viewBox="0 0 180 90" fill="none">
+      <circle class="bike-path" cx="40"  cy="65" r="24" stroke="#c89820" stroke-width="2"/>
+      <circle class="bike-path" cx="140" cy="65" r="24" stroke="#c89820" stroke-width="2"/>
+      <path   class="bike-path" d="M40 65 L70 30 L120 30 L140 65" stroke="#c89820" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path   class="bike-path" d="M70 30 L90 65" stroke="#c89820" stroke-width="2" stroke-linecap="round"/>
+      <path   class="bike-path" d="M120 30 L125 16 L140 16 M138 20 L138 26" stroke="#c89820" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path   class="bike-path" d="M68 30 L82 27 L88 27" stroke="#e8cc80" stroke-width="2" stroke-linecap="round"/>
+      <circle class="bike-path" cx="90"  cy="65" r="9" stroke="#e8cc80" stroke-width="1.5"/>
+    </svg>
+    <p class="loader-brand">BIKE<span>FACTORY</span></p>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+  </div>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">Bike<span>Factory</span></a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#o-nas">O nas</a></li>
+        <li><a href="#uslugi">Usługi</a></li>
+        <li><a href="#galeria">Galeria</a></li>
+        <li><a href="#opinie">Opinie</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+      </ul>
+      <div class="nav-right">
+        <a href="https://www.instagram.com/bikefactorykielce" class="nav-soc" target="_blank" rel="noopener" title="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="https://www.facebook.com/BikeFactoryKielce" class="nav-soc" target="_blank" rel="noopener" title="Facebook">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+        <a href="tel:881675536" class="nav-phone">881 675 536</a>
+      </div>
+      <button class="nav-burger" id="nav-burger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ═══════ HERO ═══════ -->
+  <section id="hero">
+    <div class="hero-eyebrow">
+      <span class="blink-dot"></span>
+      Serwis Rowerowy &nbsp;·&nbsp; ul. Klonowa 81 &nbsp;·&nbsp; Kielce
+      <span class="blink-dot"></span>
+    </div>
+
+    <div class="hero-title-wrap">
+      <div class="htl"><span class="clip-word">Bike</span></div>
+      <div class="htl"><span class="clip-word cd1"><em>Factory</em></span></div>
+    </div>
+
+    <div class="hero-bar">
+      <div class="hb-stat">
+        <strong class="hb-num" data-target="4.8" data-decimal="1">4.8</strong>
+        <span class="hb-label">★ ocena Google</span>
+      </div>
+      <a href="#uslugi" class="btn-hero">Nasze&nbsp;Usługi</a>
+      <div class="hb-stat right">
+        <strong class="hb-num" data-target="479">479</strong>
+        <span class="hb-label">opinii klientów</span>
+      </div>
+    </div>
+
+    <div class="hero-scroll">
+      <div class="hs-line"><div class="hs-ball"></div></div>
+      <span>scroll</span>
+    </div>
+  </section>
+
+  <!-- ═══════ TICKER ═══════ -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Naprawa Rowerów</span><em>✦</em>
+      <span>Przegląd Techniczny</span><em>✦</em>
+      <span>Mycie &amp; Konserwacja</span><em>✦</em>
+      <span>Części &amp; Akcesoria</span><em>✦</em>
+      <span>BikeFactory Kielce</span><em>✦</em>
+      <span>Orły Branży Rowerowej 2018–2024</span><em>✦</em>
+      <span>Naprawa Rowerów</span><em>✦</em>
+      <span>Przegląd Techniczny</span><em>✦</em>
+      <span>Mycie &amp; Konserwacja</span><em>✦</em>
+      <span>Części &amp; Akcesoria</span><em>✦</em>
+      <span>BikeFactory Kielce</span><em>✦</em>
+      <span>Orły Branży Rowerowej 2018–2024</span><em>✦</em>
+    </div>
+  </div>
+
+  <!-- ═══════ O NAS ═══════ -->
+  <section id="o-nas">
+    <div class="about-img-col">
+      <img src="https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=900&q=90" alt="BikeFactory – warsztat serwisowy" class="about-img">
+      <div class="about-img-badge">
+        <span class="badge-num">4.8</span>
+        <span class="badge-stars">★★★★★</span>
+        <span class="badge-sub">479 opinii</span>
+      </div>
+    </div>
+    <div class="about-text-col">
+      <div class="about-inner">
+        <div class="sec-header reveal">
+          <span class="sec-num">01</span>
+          <div class="sec-rule"></div>
+          <span class="sec-eyebrow">Kim jesteśmy</span>
+        </div>
+        <h2 class="sec-title reveal">
+          Pasja do rowerów<br><em>od ponad dekady</em>
+        </h2>
+        <p class="sec-body reveal">
+          BikeFactory Kielce to serwis prowadzony przez pasjonatów,
+          którzy każdy rower traktują jak swój własny. Działamy przy
+          <strong>ul. Klonowej 81</strong> i obsługujemy rowery wszystkich
+          typów – od miejskich po górskie, gravel i elektryczne.
+        </p>
+        <p class="sec-body reveal delay-1">
+          Wielokrotni laureaci <strong>Orłów Branży Rowerowej</strong>
+          w latach 2018–2024. Naprawiamy szybko, rzetelnie i z pasją.
+        </p>
+        <ul class="feat-list reveal delay-2">
+          <li>Rowery MTB, szosowe, gravel, elektryczne</li>
+          <li>Ekspresowe naprawy – często tego samego dnia</li>
+          <li>Orły Branży Rowerowej 2018–2024</li>
+          <li>Autoryzowany serwis komponentów</li>
+        </ul>
+        <a href="#kontakt" class="btn-outline reveal delay-3">Skontaktuj się →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ USŁUGI ═══════ -->
+  <section id="uslugi">
+    <div class="container">
+      <div class="sec-header reveal">
+        <span class="sec-num">02</span>
+        <div class="sec-rule"></div>
+        <div>
+          <span class="sec-eyebrow">Co oferujemy</span>
+          <h2 class="sec-title">Nasze <em>Usługi</em></h2>
+        </div>
+      </div>
+
+      <div class="svc-list">
+
+        <div class="svc-item reveal">
+          <div class="svc-row">
+            <span class="svc-n">01</span>
+            <div class="svc-info">
+              <span class="svc-name">Naprawa Rowerów</span>
+              <span class="svc-sub">Pełen zakres napraw mechanicznych</span>
+            </div>
+            <span class="svc-price">od 30 zł</span>
+            <span class="svc-plus">+</span>
+          </div>
+          <div class="svc-expand">
+            <p>Kompleksowa naprawa rowerów wszystkich typów — wymiana przerzutek, hamulców, łańcucha, szprych i więcej. Szybko, solidnie, z gwarancją wykonania.</p>
+          </div>
+        </div>
+
+        <div class="svc-item reveal delay-1">
+          <div class="svc-row">
+            <span class="svc-n">02</span>
+            <div class="svc-info">
+              <span class="svc-name">Przegląd Techniczny</span>
+              <span class="svc-sub">Diagnostyka i regulacja całego roweru</span>
+            </div>
+            <span class="svc-price">od 50 zł</span>
+            <span class="svc-plus">+</span>
+          </div>
+          <div class="svc-expand">
+            <p>Szczegółowy przegląd napędu, hamulców, kół i ramy. Wykrywamy problemy zanim staną się kosztownymi awariami.</p>
+          </div>
+        </div>
+
+        <div class="svc-item reveal delay-2">
+          <div class="svc-row">
+            <span class="svc-n">03</span>
+            <div class="svc-info">
+              <span class="svc-name">Mycie i Czyszczenie</span>
+              <span class="svc-sub">Profesjonalna konserwacja i czyszczenie</span>
+            </div>
+            <span class="svc-price">od 40 zł</span>
+            <span class="svc-plus">+</span>
+          </div>
+          <div class="svc-expand">
+            <p>Mycie ciśnieniowe, odtłuszczanie łańcucha, smarowanie wszystkich ruchomych elementów. Twój rower wyjedzie jak nowy.</p>
+          </div>
+        </div>
+
+        <div class="svc-item reveal delay-3">
+          <div class="svc-row">
+            <span class="svc-n">04</span>
+            <div class="svc-info">
+              <span class="svc-name">Części i Akcesoria</span>
+              <span class="svc-sub">Szeroki wybór komponentów rowerowych</span>
+            </div>
+            <span class="svc-price">wycena ind.</span>
+            <span class="svc-plus">+</span>
+          </div>
+          <div class="svc-expand">
+            <p>Opony, dętki, hamulce, siodełka, oświetlenie i setki innych komponentów. Pomożemy dobrać odpowiednie części do Twojego roweru.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ GALERIA ═══════ -->
+  <section id="galeria">
+    <div class="container">
+      <div class="sec-header reveal">
+        <span class="sec-num">03</span>
+        <div class="sec-rule"></div>
+        <div>
+          <span class="sec-eyebrow">Obsługujemy wszystkie typy</span>
+          <h2 class="sec-title">Nasze <em>Rowery</em></h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="bikes-showcase">
+
+      <div class="bike-card reveal">
+        <div class="bike-img-wrap">
+          <img src="img/bike_mtb.png" alt="Rower górski MTB" class="bike-png">
+        </div>
+        <div class="bike-foot">
+          <span class="bike-tag">01</span>
+          <span class="bike-name">Górski MTB</span>
+          <span class="bike-desc">Hardtail i full suspension</span>
+        </div>
+      </div>
+
+      <div class="bike-card reveal delay-1 featured">
+        <div class="bike-img-wrap">
+          <img src="img/bike_road_new.png" alt="Rower szosowy" class="bike-png">
+        </div>
+        <div class="bike-foot">
+          <span class="bike-tag">02</span>
+          <span class="bike-name">Szosowy</span>
+          <span class="bike-desc">Race i endurance</span>
+        </div>
+      </div>
+
+      <div class="bike-card reveal delay-2">
+        <div class="bike-img-wrap">
+          <img src="img/bike_gravel_new.png" alt="Rower gravel" class="bike-png">
+        </div>
+        <div class="bike-foot">
+          <span class="bike-tag">03</span>
+          <span class="bike-name">Gravel</span>
+          <span class="bike-desc">Commuter i gravel</span>
+        </div>
+      </div>
+
+      <div class="bike-card reveal delay-3">
+        <div class="bike-img-wrap">
+          <img src="img/bike_dh.png" alt="Rower DH" class="bike-png">
+        </div>
+        <div class="bike-foot">
+          <span class="bike-tag">04</span>
+          <span class="bike-name">Downhill</span>
+          <span class="bike-desc">Enduro i DH</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════ OPINIE ═══════ -->
+  <section id="opinie">
+    <div class="reviews-wrap">
+      <div class="sec-header centered reveal">
+        <span class="sec-num">04</span>
+        <div class="sec-rule"></div>
+        <span class="sec-eyebrow">Co mówią klienci</span>
+      </div>
+
+      <div class="quote-stage reveal delay-1">
+        <div class="quote-mark">&ldquo;</div>
+        <div class="quote-slides">
+          <div class="q-slide active">
+            <p class="q-text">Świetny serwis, błyskawiczna naprawa roweru i bardzo konkurencyjne ceny. Rower oddałem rano, odebrałem tego samego popołudnia — gotowy do jazdy. Gorąco polecam!</p>
+            <div class="q-author">
+              <span class="q-stars">★★★★★</span>
+              <span class="q-name">Przemysław Pieścik</span>
+            </div>
+          </div>
+          <div class="q-slide">
+            <p class="q-text">Profesjonalna obsługa i naprawdę szybka realizacja. Mój rower elektryczny wymagał skomplikowanej naprawy — ekipa BikeFactory poradziła sobie bez problemu. Perfekcja!</p>
+            <div class="q-author">
+              <span class="q-stars">★★★★★</span>
+              <span class="q-name">Ewelina Król</span>
+            </div>
+          </div>
+          <div class="q-slide">
+            <p class="q-text">Bardzo polecam! Przegląd techniczny wykonany dokładnie i szybko. Mechanik wytłumaczył co wymaga naprawy i dlaczego. Uczciwe ceny, rzetelna robota. Wracam tu regularnie.</p>
+            <div class="q-author">
+              <span class="q-stars">★★★★★</span>
+              <span class="q-name">Michał Wierzbicki</span>
+            </div>
+          </div>
+        </div>
+        <div class="q-nav">
+          <button class="q-btn q-prev" aria-label="Poprzednia">←</button>
+          <div class="q-dots">
+            <button class="q-dot active" data-i="0"></button>
+            <button class="q-dot" data-i="1"></button>
+            <button class="q-dot" data-i="2"></button>
+          </div>
+          <button class="q-btn q-next" aria-label="Następna">→</button>
+        </div>
+      </div>
+
+      <div class="reviews-total reveal delay-2">
+        <span class="rt-score">4.8 ★</span>
+        <span class="rt-text">na podstawie 479 opinii Google</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ KONTAKT ═══════ -->
+  <section id="kontakt">
+    <div class="contact-info-col">
+      <div class="contact-inner">
+        <div class="sec-header reveal">
+          <span class="sec-num">05</span>
+          <div class="sec-rule"></div>
+          <span class="sec-eyebrow">Znajdź nas</span>
+        </div>
+        <h2 class="sec-title reveal">Odwiedź <em>nas</em></h2>
+
+        <div class="cd-list">
+          <div class="cd-item reveal">
+            <span class="cd-label">Adres</span>
+            <span class="cd-val">ul. Klonowa 81<br>25-553 Kielce</span>
+          </div>
+          <div class="cd-item reveal delay-1">
+            <span class="cd-label">Telefon</span>
+            <a href="tel:881675536" class="cd-val cd-link">881 675 536</a>
+          </div>
+          <div class="cd-item reveal delay-2">
+            <span class="cd-label">E-mail</span>
+            <a href="mailto:bikefactorykielce@gmail.com" class="cd-val cd-link">bikefactorykielce<br>@gmail.com</a>
+          </div>
+          <div class="cd-item reveal delay-3">
+            <span class="cd-label">Godziny</span>
+            <span class="cd-val">Pon – Pt &nbsp;10:00–18:00<br>Sobota &nbsp;&nbsp;&nbsp;10:00–14:00</span>
+          </div>
+        </div>
+
+        <div class="contact-social reveal delay-4">
+          <a href="https://facebook.com/BikeFactoryKielce" class="cs-link" target="_blank" rel="noopener" title="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="https://instagram.com/bikefactorykielce" class="cs-link" target="_blank" rel="noopener" title="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor" stroke="none"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="contact-map-col">
+      <iframe
+        src="https://maps.google.com/maps?q=BikeFactory+Kielce,+ul.+Klonowa+81,+25-553+Kielce&output=embed&hl=pl&z=16"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        title="BikeFactory Kielce – mapa dojazdu"></iframe>
+      <div class="map-overlay-actions">
+        <a href="https://www.google.com/maps/dir//BikeFactory+Kielce,+ul.+Klonowa+81,+25-553+Kielce" target="_blank" rel="noopener" class="moa-btn">
+          <span class="moa-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+          <span>Nawiguj</span>
+        </a>
+        <a href="https://www.facebook.com/BikeFactoryKielce" target="_blank" rel="noopener" class="moa-btn">
+          <span class="moa-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></span>
+          <span>Facebook</span>
+        </a>
+        <a href="https://www.instagram.com/bikefactorykielce" target="_blank" rel="noopener" class="moa-btn">
+          <span class="moa-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor" stroke="none"/></svg></span>
+          <span>Instagram</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ FOOTER ═══════ -->
+  <footer>
+    <div class="footer-rule"></div>
+    <div class="footer-main">
+      <div class="f-logo">Bike<span>Factory</span></div>
+      <nav class="f-nav">
+        <a href="#o-nas">O nas</a>
+        <a href="#uslugi">Usługi</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#opinie">Opinie</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+      <div class="f-info">
+        <span>4.8 ★ · 479 opinii</span>
+        <span>ul. Klonowa 81, Kielce</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 BikeFactory Kielce</span>
+      <span>Premium Serwis Rowerowy</span>
+    </div>
+  </footer>
+
+  <script src="js/particles.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

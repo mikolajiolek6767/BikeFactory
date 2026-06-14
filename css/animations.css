@@ -1,0 +1,97 @@
+/* =============================================
+   ANIMATIONS.CSS – BikeFactory Kielce
+   ============================================= */
+
+/* ── KEYFRAMES ── */
+@keyframes clipUp {
+  from { clip-path: inset(110% 0 -40% 0); }
+  to   { clip-path: inset(0% 0 -40% 0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes loaderFill {
+  from { width: 0; }
+  to   { width: 100%; }
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: .2; }
+}
+@keyframes scrollBounce {
+  0%   { top: -30%; }
+  100% { top: 130%; }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes sunRay {
+  0%, 100% { opacity: .04; }
+  50%       { opacity: .10; }
+}
+
+/* ── SCROLL REVEAL ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity  0.85s cubic-bezier(0.23, 1, 0.32, 1),
+    transform 0.85s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal-left {
+  opacity: 0; transform: translateX(-28px);
+  transition: opacity .85s cubic-bezier(0.23,1,0.32,1), transform .85s cubic-bezier(0.23,1,0.32,1);
+}
+.reveal-left.visible { opacity: 1; transform: none; }
+
+.reveal-right {
+  opacity: 0; transform: translateX(28px);
+  transition: opacity .85s cubic-bezier(0.23,1,0.32,1), transform .85s cubic-bezier(0.23,1,0.32,1);
+}
+.reveal-right.visible { opacity: 1; transform: none; }
+
+.reveal-scale {
+  opacity: 0; transform: scale(.92);
+  transition: opacity .75s cubic-bezier(0.23,1,0.32,1), transform .75s cubic-bezier(0.23,1,0.32,1);
+}
+.reveal-scale.visible { opacity: 1; transform: scale(1); }
+
+/* ── STAGGER DELAYS ── */
+.delay-1 { transition-delay: 0.10s !important; }
+.delay-2 { transition-delay: 0.20s !important; }
+.delay-3 { transition-delay: 0.30s !important; }
+.delay-4 { transition-delay: 0.40s !important; }
+.delay-5 { transition-delay: 0.50s !important; }
+
+/* sec-rule line-grow via .visible class */
+.sec-rule {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: width .9s cubic-bezier(0.23,1,0.32,1) .2s !important;
+}
+.sec-rule.visible { width: 48px !important; }
+
+/* ── SHINE HOVER ── */
+.shine-hover { position: relative; overflow: hidden; }
+.shine-hover::after {
+  content: '';
+  position: absolute; top: 0; left: -120%; width: 60%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.18), transparent);
+  transition: left .6s cubic-bezier(0.23,1,0.32,1);
+}
+.shine-hover:hover::after { left: 140%; }
